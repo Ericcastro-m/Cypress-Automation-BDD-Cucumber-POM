@@ -37,5 +37,4 @@ describe('Shopping Cart', () => {
         CartPage.checkout();
         cy.url().should('include','/checkout-step-one.html');
     });
-
 });
