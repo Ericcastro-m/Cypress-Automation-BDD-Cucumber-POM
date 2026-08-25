@@ -1,7 +1,7 @@
 # Cypress QA Automation
 <div align="center">
  
-Suíte de testes E2E para um e-commerce, construída em Cypress com Page Object Model. Cobre os fluxos principais: login, produtos, carrinho, checkout e logout.
+E2E test suite for an e-commerce app, built with Cypress and Page Object Model. Covers the main flows: login, products, cart, checkout, and logout.
  
 [![Cypress](https://img.shields.io/badge/Cypress-E2E%20Testing-17202C?logo=cypress&logoColor=white)](https://www.cypress.io/)
 [![JavaScript](https://img.shields.io/badge/JavaScript-ES6%2B-F7DF1E?logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
@@ -9,7 +9,7 @@ Suíte de testes E2E para um e-commerce, construída em Cypress com Page Object 
 [![Tests](https://img.shields.io/badge/Tests-33%20automated-success)](#última-execução)
 [![Status](https://img.shields.io/badge/Execution-33%20passed-success)](#última-execução)
  
-**33 testes, 33 passando.**
+**33 tests, 33 passing.**
  
 </div>
 
