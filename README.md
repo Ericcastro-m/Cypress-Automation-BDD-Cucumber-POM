@@ -1,38 +1,21 @@
-<div align="center">
-
 # Cypress QA Automation
-
-**End-to-End test automation project for an e-commerce web application**
-
+<div align="center">
+ 
+Suíte de testes E2E para um e-commerce, construída em Cypress com Page Object Model. Cobre os fluxos principais: login, produtos, carrinho, checkout e logout.
+ 
 [![Cypress](https://img.shields.io/badge/Cypress-E2E%20Testing-17202C?logo=cypress&logoColor=white)](https://www.cypress.io/)
 [![JavaScript](https://img.shields.io/badge/JavaScript-ES6%2B-F7DF1E?logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
 [![Node.js](https://img.shields.io/badge/Node.js-24%2B-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
-[![Tests](https://img.shields.io/badge/Tests-33%20automated-success)](#test-execution)
-[![Status](https://img.shields.io/badge/Execution-33%20passed-success)](#test-execution)
-
+[![Tests](https://img.shields.io/badge/Tests-33%20automated-success)](#última-execução)
+[![Status](https://img.shields.io/badge/Execution-33%20passed-success)](#última-execução)
+ 
+**33 testes, 33 passando.**
+ 
 </div>
 
----
+## Structure
 
-## Overview
-
-This project automates the main user journeys of an e-commerce application using Cypress.
-
-The suite focuses on functional UI validation, combining *happy paths and negative scenarios* with a Page Object Model structure.
-
-### Current result
-
-| Specs | Tests | Passed | Failed |
-|:---:|:---:|:---:|:---:|
-| 5 | **33** | **33** | **0** |
-
----
-
-## Architecture
-
-The project separates test scenarios from UI implementation through Page Objects.
-
-```text
+```
 cypress/
 ├── e2e/
 │   ├── login.cy.js
@@ -48,148 +31,62 @@ cypress/
 │   └── support/
 ├── fixtures/
 └── support/
-cypress.config.js
-package.json
-package-lock.json
-.gitignore
+.github/
+└── workflows/
+    └── ci.yml
 ```
 
----
+Each spec lives in `e2e/` and only describes the expected behavior. All selector logic and UI interaction lives in the Page Objects, under `pages/`. That way, a broken selector doesn't force you to touch twenty different specs — it only changes in one place.
 
-## Coverage
-
-**Authentication**
-✅ Successful login
-✅ Invalid credentials
-✅ Empty fields
-✅ Locked user
-
-**Products**
-✅ Product visibility
-✅ Product information and prices
-✅ Sorting
-✅ Add/remove products
-
-**Cart**
-✅ Cart navigation
-✅ Product and price validation
-✅ Remove product
-✅ Continue shopping
-
-**Checkout**
-✅ Required fields
-✅ Cancel flow
-✅ Successful purchase
-
-**Session**
-✅ Logout
-
----
-
-## Example
-
-```javascript
+```js
 it('should remove a product from the cart', () => {
-    CartPage.removeProduct('Sauce Labs Backpack');
-    CartPage.validateProductNotInCart();
+  CartPage.removeProduct('Sauce Labs Backpack');
+  CartPage.validateProductNotInCart();
 });
 ```
 
-Selectors and UI interaction logic remain inside the Page Object, keeping the spec focused on business behavior.
-
----
-
-## Stack
-
-| Tool | Use |
-|---|---|
-| Cypress | E2E automation |
-| JavaScript | Test development |
-| Node.js | Runtime |
-| npm | Dependencies |
-| Git | Version control |
-| GitHub | Repository |
-
----
-
-## Run locally
+## Running it
 
 ```bash
-git clone <repository-url>
-cd Cypress
 npm install
+npx cypress open      # interactive mode
+npx cypress run       # headless, runs everything
+npx cypress run --spec "cypress/e2e/cart.cy.js"   # a single spec
 ```
 
-Open Cypress:
+## What's covered
 
-```bash
-npx cypress open
+- **Login** — valid/invalid credentials, empty fields, locked user
+- **Products** — listing, prices, sorting, add/remove
+- **Cart** — item and price validation, removal, continue shopping
+- **Checkout** — required fields, cancel flow, full purchase
+- **Logout**
+
+## Latest run
+
 ```
-
-Run the complete suite:
-
-```bash
-npx cypress run
-```
-
-Run a specific suite:
-
-```bash
-npx cypress run --spec "cypress/e2e/cart.cy.js"
-```
-
----
-
-## Test flow
-
-```text
-Login
-  ↓
-Products
-  ↓
-Cart
-  ↓
-Checkout
-  ↓
-Order confirmation
-  ↓
-Logout
-```
-
----
-
-## Execution
-
-Latest local execution:
-
-```text
 cart.cy.js       6 passing
 checkout.cy.js   6 passing
 login.cy.js      8 passing
 logout.cy.js     1 passing
 products.cy.js  12 passing
-────────────────────────────
-TOTAL            33 passing
+------------------------
+total            33 passing
 ```
 
----
+## CI
 
-## Roadmap
+Tests run automatically on every push via GitHub Actions (`.github/workflows/ci.yml`), using the [Cypress GitHub Action](https://github.com/cypress-io/github-action) on an Ubuntu runner.
 
-- GitHub Actions / CI
-- HTML test reports
-- Cross-browser execution
-- API + UI scenarios
-- Custom Cypress commands
-- Environment-based configuration
-- Parallel execution
-
----
-
-<div align="center">
-
-### QA Automation Portfolio
-
-**Cypress · JavaScript · E2E Testing · Software Quality**
-
-</div>
+```yaml
+name: End-to-end tests
+on: push
+jobs:
+  cypress-run:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Cypress run
+        uses: cypress-io/github-action@v6
+```
