@@ -1,44 +1,49 @@
-const el = {
-    usernameInput: '[data-test="username"]',
-    passwordInput: '[data-test="password"]',
-    loginButton: '[data-test="login-button"]',
-    errorMessage: '[data-test="error"]'
-};
+ // WEB ELEMENTS
 
+const el = {
+  usernameInput: "#user-name",
+  passwordInput: "#password",
+  loginButton: "#login-button",
+  errorMessage: '[data-test="error"]',
+};
 class LoginPage {
 
-    visit() {
-        cy.visit('https://www.saucedemo.com/');
-    }
+   // ACTIONS
+  visit() {
+    cy.visit("/");
+  }
 
-    enterUsername(username) {
-        cy.get(el.usernameInput).type(username);
-    }
+  enterUsername(username) {
+    cy.get(el.usernameInput).clear().type(username);
+  }
 
-    enterPassword(password) {
-        cy.get(el.passwordInput).type(password);
-    }
+  enterPassword(password) {
+    cy.get(el.passwordInput)
+      .clear()
+      .type(password);
+  }
 
-    clickLogin() {
-        cy.get(el.loginButton).click();
-    }
+  clickLoginButton() {
+    cy.get(el.loginButton).click();
+  }
 
-    login(username, password) {
-        this.enterUsername(username);
-        this.enterPassword(password);
-        this.clickLogin();
-    }
+  login(username, password) {
+    this.enterUsername(username);
+    this.enterPassword(password);
+    this.clickLoginButton();
+  }
 
-    validateLoginSuccess() {
-        cy.url().should('eq','https://www.saucedemo.com/inventory.html');
-    }
+  // VALIDATIONS
 
-    validateErrorMessage(message) {
-        cy.get(el.errorMessage).should('be.visible').and('contain', message);
-    }
+  shouldDisplayLoginPage() {
+    cy.get(el.usernameInput).should("be.visible");
+    cy.get(el.passwordInput).should("be.visible");
+    cy.get(el.loginButton).should("be.visible");
+  }
 
-    validateLoginPage() {
-        cy.url().should('eq','https://www.saucedemo.com/');
-    }
+  shouldDisplayErrorMessage() {
+    cy.get(el.errorMessage).should("be.visible");
+  }
 }
+
 export default new LoginPage();

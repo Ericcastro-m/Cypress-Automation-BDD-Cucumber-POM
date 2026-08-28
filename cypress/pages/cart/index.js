@@ -1,45 +1,36 @@
-const el = {
-    cartItem: '.cart_item',
-    cartItemName: '.inventory_item_name',
-    cartItemPrice: '.inventory_item_price',
-    removeButton: '[data-test^="remove"]',
-    continueShoppingButton: '[data-test="continue-shopping"]',
-    checkoutButton: '[data-test="checkout"]',
-    cartQuantity: '.cart_quantity'
+ // WEB ELEMENTS
+
+el = {
+  pageTitle: ".title",
+  cartItem: ".cart_item",
+  checkoutButton: '[data-test="checkout"]',
 };
 
 class CartPage {
 
-    validateCartItemCount(quantity) {
-        cy.get(el.cartItem).should('have.length', quantity);
-    }
+  // ACTIONS
 
-    validateProduct(productName) {
-        cy.get(el.cartItemName).contains(productName).should('be.visible');
-    }
+  removeProduct(productName) {
+    cy.contains(el.cartItem,productName).find("button").click();
+  }
 
-    validateProductPrice(price) {
-        cy.get(el.cartItemPrice).should('contain', price);
-    }
+  clickCheckout() {
+    cy.get(el.checkoutButton).click();
+  }
 
-    removeProduct(productName) {
-        cy.contains(el.cartItem,productName).find(el.removeButton).click();
-    }
+  // VALIDATIONS
 
-    validateProductNotInCart(productName) {
-        cy.get(el.cartItemName).should('not.exist');
-    }
+  shouldBeVisible() {
+    cy.get(el.pageTitle).should("have.text","Your Cart");
+  }
 
-    continueShopping() {
-        cy.get(el.continueShoppingButton).click();
-    }
+  shouldContainProduct(productName) {
+    cy.contains(el.cartItem,productName).should("be.visible");
+  }
 
-    checkout() {
-        cy.get(el.checkoutButton).click();
-    }
-
-    validateCartPage() {
-        cy.url().should('include','/cart.html');
-    }
+  shouldNotContainProduct(productName) {
+    cy.contains(el.cartItem,productName).should("not.exist");
+  }
 }
+
 export default new CartPage();

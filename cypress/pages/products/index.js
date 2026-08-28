@@ -1,70 +1,70 @@
-const el = {
-    inventoryContainer: '.inventory_list',
-    inventoryItem: '.inventory_item',
-    productName: '.inventory_item_name',
-    productPrice: '.inventory_item_price',
-    addToCartButton: '[data-test^="add-to-cart"]',
-    removeButton: '[data-test^="remove"]',
-    shoppingCart: '.shopping_cart_link',
-    cartBadge: '.shopping_cart_badge',
+  // WEB ELEMENTS
+
+  const el = {
+    pageTitle: ".title",
+    inventoryItems: ".inventory_item",
     sortDropdown: '[data-test="product-sort-container"]',
-    menuButton: '#react-burger-menu-btn',
-    logoutLink: '#logout_sidebar_link'
-};
+    cartBadge: '[data-test="shopping-cart-badge"]',
+    cartLink: '[data-test="shopping-cart-link"]',
+    menuButton: "#react-burger-menu-btn",
+    logoutLink: "#logout_sidebar_link",
+  };
 
 class ProductsPage {
 
-    validateProductsPage() {
-        cy.get(el.inventoryContainer).should('be.visible');
-    }
+  // ACTIONS
 
-    validateProductCount(quantity) {
-        cy.get(el.inventoryItem).should('have.length', quantity);
-    }
+  addProductToCart(productName) {
+    cy.contains(el.inventoryItems,productName).find("button").click();
+  }
 
-    validateProduct(productName) {
-        cy.get(el.productName).contains(productName).should('be.visible');
-    }
+  removeProductFromProductsPage(productName) {
+    cy.contains(el.inventoryItems,productName).find("button").click();
+  }
 
-    validateProductPrice(productName, price) {
-        cy.contains(el.inventoryItem,productName).find(el.productPrice).should('contain', price);
-    }
+  sortProducts(option) {
+    cy.get(el.sortDropdown).select(option);
+  }
 
-    addProductToCart(productName) {
-        cy.contains(el.inventoryItem, productName).find(el.addToCartButton).click();
-    }
+  openCart() {
+    cy.get(el.cartLink).click();
+  }
 
-    removeProductFromCart(productName) {
-        cy.contains(el.inventoryItem,productName).find(el.removeButton).click();
-    }
+  logout() {
+    cy.get(el.menuButton).click();
+    cy.get(el.logoutLink).click();
+  }
 
-    validateCartBadge(quantity) {
-        cy.get(el.cartBadge).should('contain', quantity);
-    }
+  // VALIDATIONS
 
-    validateCartBadgeNotVisible() {
-        cy.get(el.cartBadge).should('not.exist');
-    }
+  shouldBeVisible() {
+    cy.get(el.pageTitle).should("have.text","Products");
+  }
 
-    openCart() {
-        cy.get(el.shoppingCart).click();
-    }
+  shouldDisplayProducts(quantity) {
+    cy.get(el.inventoryItems).should("have.length",quantity);
+  }
 
-    sortProducts(order) {
-        cy.get(el.sortDropdown).select(order);
-    }
+  shouldDisplayProduct(productName) {
+    cy.contains(el.inventoryItems,productName).should("be.visible");
+  }
 
-    validateSortOption(option) {
-        cy.get(el.sortDropdown).should('have.value', option);
-    }
+  shouldDisplayProductPrice(productName, price) {
+    cy.contains(el.inventoryItems,productName).find(".inventory_item_price")
+      .should("have.text",price);
+  }
 
-    openMenu() {
-        cy.get(el.menuButton).click();
-    }
+  shouldDisplayCartItems(quantity) {
+    cy.get(el.cartBadge).should("have.text",String(quantity));
+  }
 
-    logout() {
-        this.openMenu();cy.get(el.logoutLink).click();
-    }
+  shouldNotDisplayCartBadge() {
+    cy.get(el.cartBadge).should("not.exist");
+  }
+
+  shouldHaveSelectedSortOption(option) {
+    cy.get(el.sortDropdown).should("have.value",option);
+  }
 }
 
 export default new ProductsPage();
