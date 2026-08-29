@@ -74,6 +74,10 @@ When("I open the shopping cart", () => {
 - **Checkout:** required fields, complete purchase flow
 - **Logout:** session termination and redirect
 
+## Test Results
+ 
+**20/20 test scenarios passing.**
+
 ## Getting Started
 
 **Prerequisites:** Node.js, npm, Git
@@ -118,3 +122,8 @@ Test suite runs automatically on every push via **GitHub Actions** (`.github/wor
 **Eric Castro Medeiros** — QA Engineer | Test Automation
 
 [GitHub](https://github.com/Ericcastro-m) · [LinkedIn](https://www.linkedin.com/in/eric-castro-medeiros/)
+
+<img width="1362" height="727" alt="Capturar" src="https://github.com/user-attachments/assets/56759e02-1eea-4556-b306-fcf127343789" />
+
+<img width="1362" height="734" alt="Capturar1" src="https://github.com/user-attachments/assets/adcdbad7-135f-485c-afee-b902c151706e" />
+
