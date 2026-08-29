@@ -1,8 +1,4 @@
-import {
-  Given,
-  When,
-  Then,
-} from "@badeball/cypress-cucumber-preprocessor";
+import {Given, When, Then,} from "@badeball/cypress-cucumber-preprocessor";
 
 import LoginPage from "../../pages/login";
 import ProductsPage from "../../pages/products";
@@ -27,5 +23,5 @@ Then("I should be redirected to the products page",() => {
 });
 
 Then("I should see a login error message",() => {
-  LoginPage.elements.errorMessage().should("be.visible");
+  LoginPage.shouldDisplayErrorMessage()
 });

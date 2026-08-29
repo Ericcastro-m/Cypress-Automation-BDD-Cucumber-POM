@@ -4,7 +4,10 @@
   "description": "End-to-end test automation project using Cypress, Cucumber and Page Object Model",
   "scripts": {
     "cy:open": "cypress open",
-    "cy:run": "cypress run"
+    "cy:run": "cypress run",
+    "test:smoke": "cypress run --env tags=@smoke",
+    "test:regression": "cypress run --env tags=@regression",
+    "test:sanity": "cypress run --env tags=@sanity"
   },
   "keywords": [
     "cypress",
@@ -24,7 +27,7 @@
   "devDependencies": {
     "@badeball/cypress-cucumber-preprocessor": "^26.0.0",
     "@bahmutov/cypress-esbuild-preprocessor": "^2.2.8",
-    "cypress": "^15.21.0",
+    "cypress": "^15.21.1",
     "esbuild": "^0.28.2"
   }
 }

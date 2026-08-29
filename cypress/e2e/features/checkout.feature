@@ -15,13 +15,13 @@ Feature: Checkout
 
   @regression @checkout
   Scenario: Fill in customer information
-    Given I proceed to checkout
+    Given I am on the checkout information page
     When I fill in the customer information
     Then I should see the checkout overview page
 
   @regression @checkout
   Scenario: Complete the checkout
-    Given I proceed to checkout
-    And I fill in the customer information
+    Given I am on the checkout information page
+    Given I have filled in the customer information
     When I complete the purchase
     Then I should see the order confirmation

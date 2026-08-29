@@ -1,14 +1,10 @@
-import {
-  Given,
-  When,
-  Then,
-} from "@badeball/cypress-cucumber-preprocessor";
+import {Given, When, Then,} from "@badeball/cypress-cucumber-preprocessor";
 
 import ProductsPage from "../../pages/products";
 import CartPage from "../../pages/cart";
 import CheckoutPage from "../../pages/checkout";
 
-Given("I proceed to checkout",() => {
+Given("I am on the checkout information page",() => {
   ProductsPage.openCart();
   CartPage.clickCheckout();
 });
@@ -22,7 +18,7 @@ Then("I should see the checkout information page",() => {
   CheckoutPage.shouldDisplayInformationPage();
 });
 
-When("I fill in the customer information",() => {
+Given("I have filled in the customer information",() => {
   cy.fixture("checkout").then((checkout) => {
     CheckoutPage.fillCustomerInformation(
       checkout.customer.firstName,
@@ -32,14 +28,14 @@ When("I fill in the customer information",() => {
   });
 });
 
-Given("I fill in the customer information",() => {
+When("I fill in the customer information",() => {
   cy.fixture("checkout").then((checkout) => {
     CheckoutPage.fillCustomerInformation(
       checkout.customer.firstName,
       checkout.customer.lastName,
       checkout.customer.postalCode);
-      CheckoutPage.clickContinue();
-    });
+    CheckoutPage.clickContinue();
+  });
 });
 
 Then("I should see the checkout overview page",() => {

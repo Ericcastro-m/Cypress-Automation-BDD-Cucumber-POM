@@ -1,7 +1,4 @@
-import {
-  When,
-  Then,
-} from "@badeball/cypress-cucumber-preprocessor";
+import {When, Then,} from "@badeball/cypress-cucumber-preprocessor";
 
 import ProductsPage from "../../pages/products";
 import CartPage from "../../pages/cart";
